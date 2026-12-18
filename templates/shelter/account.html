@@ -1,0 +1,23 @@
+{% extends "shelter/base.html" %}
+{% block title %}Личный кабинет — Хвостатый Дом{% endblock %}
+{% block content %}
+<section class="page-intro wrap account-intro">
+  <div class="eyebrow">ЛИЧНОЕ ПРОСТРАНСТВО ВАШЕЙ СЕМЬИ</div>
+  <h1>Рады вам, <em>{{ user.first_name|default:user.username }}.</em></h1>
+  <p>Здесь собраны ваши любимцы и все маленькие путешествия.</p>
+</section>
+<section class="account-section wrap">
+  <div class="section-heading"><div><div class="eyebrow">ВАША СЕМЬЯ</div><h2>Хвостатые <em>друзья</em></h2></div><a href="{% url 'pet_create' %}" class="button button-dark button-small">+ Добавить питомца</a></div>
+  <div class="pet-grid">
+    {% for pet in pets %}<article class="pet-card"><div class="pet-avatar">{% if pet.species == "cat" %}🐈{% elif pet.species == "dog" %}🐕{% else %}🐾{% endif %}</div><div><h3>{{ pet.name }}</h3><p>{{ pet.get_species_display }} · {{ pet.age_label }}</p>{% if pet.notes %}<small>{{ pet.notes|truncatechars:90 }}</small>{% endif %}</div><a href="{% url 'pet_update' pet.pk %}" class="edit-link">Изменить ↗</a></article>
+    {% empty %}<div class="empty-state">Пока здесь пусто — добавьте карточку питомца, чтобы начать бронирование.</div>{% endfor %}
+  </div>
+</section>
+<section class="account-section wrap">
+  <div class="section-heading"><div><div class="eyebrow">ВАШИ ПОЕЗДКИ</div><h2>История <em>бронирований</em></h2></div><a class="text-link" href="{% url 'booking' %}">Новое бронирование <span>↗</span></a></div>
+  <div class="booking-list">
+    {% for booking in bookings %}<a class="booking-row" href="{% url 'booking_detail' booking.pk %}"><span class="booking-pet-icon">{% if booking.pet.species == "cat" %}🐈{% else %}🐾{% endif %}</span><span class="booking-row-main"><strong>{{ booking.pet.name }} · {{ booking.accommodation.title }}</strong><small>{{ booking.check_in|date:"j M" }} — {{ booking.check_out|date:"j M Y" }} · {{ booking.nights }} ноч.</small></span><strong class="booking-row-price">{{ booking.total_price|floatformat:0 }} ₽</strong><span class="status-pill status-{{ booking.status }}">{% if booking.status == "paid" %}Оплачено{% else %}Ожидает оплаты{% endif %}</span><span class="row-arrow">↗</span></a>
+    {% empty %}<div class="empty-state">Бронирований пока нет. Самое время спланировать первую поездку!</div>{% endfor %}
+  </div>
+</section>
+{% endblock %}

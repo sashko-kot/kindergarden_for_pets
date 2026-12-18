@@ -1,0 +1,59 @@
+{% extends "shelter/base.html" %}
+{% load static %}
+{% block title %}Хвостатый Дом — уютная передержка для питомцев{% endblock %}
+{% block content %}
+<section class="hero wrap">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="eyebrow-dot"></span>ЗАБОТА, КОТОРАЯ ЧУВСТВУЕТСЯ</div>
+    <h1>Пока вы в отъезде,<br>у него — <em>каникулы.</em></h1>
+    <p class="hero-text">Домашняя передержка с вниманием к привычкам, характеру и маленьким радостям вашего хвостика.</p>
+    <div class="hero-actions">
+      <a class="button button-dark" href="{% url 'booking' %}">Подобрать комнату <span>↗</span></a>
+      <div class="rating"><span class="rating-stars">★★★★★</span><span><strong>4.9</strong> · нам доверяют семьи</span></div>
+    </div>
+    <div class="hero-note"><span class="note-icon">♡</span><span>Знакомство и адаптация<br><strong>перед первым заселением</strong></span></div>
+  </div>
+  <div class="hero-visual">
+    <img class="hero-image" src="{% static 'images/dog-home.jpg' %}" alt="Собака отдыхает в светлом уютном доме">
+    <div class="image-sticker"><span>✳</span> Здесь можно<br>просто быть собой</div>
+    <div class="hero-caption"><span class="caption-icon">⌂</span><span><strong>Место, где спокойно</strong><small>камерный отель · домашний уют</small></span><span class="caption-arrow">↗</span></div>
+  </div>
+</section>
+
+<section class="trust-strip wrap" id="care">
+  <div>  <span class="trust-icon">♡</span><span><strong>Камерный формат</strong><small>никакой суеты и толпы</small></span></div>
+  <div><span class="trust-icon">✳</span><span><strong>Забота 24/7</strong><small>всегда под присмотром</small></span></div>
+  <div><span class="trust-icon">⌂</span><span><strong>Почти как дома</strong><small>сохраняем привычный ритм</small></span></div>
+  <div><span class="trust-icon">☼</span><span><strong>Фото каждый день</strong><small>вы всегда на связи</small></span></div>
+</section>
+
+<section class="rooms-section wrap" id="rooms">
+  <div class="section-heading">
+    <div><div class="eyebrow">ВАШЕМУ ДРУГУ БУДЕТ ХОРОШО</div><h2>Пространство для <em>счастливых лап</em></h2></div>
+    <a class="text-link" href="{% url 'booking' %}">Все комнаты <span>↗</span></a>
+  </div>
+  <div class="room-grid">
+    {% for room in rooms %}
+    <article class="room-card">
+      <a class="room-photo" href="{% url 'booking' %}?room={{ room.pk }}" aria-label="Забронировать {{ room.title }}">
+        <img src="{{ room.image_url }}" alt="{{ room.title }} — уютное помещение для питомца" loading="lazy">
+        <span class="room-tag">✳ {{ room.species }}</span>
+        <span class="photo-arrow">↗</span>
+      </a>
+      <div class="room-info">
+        <div class="room-title-row"><h3>{{ room.title }}</h3><span class="room-capacity">♡ {{ room.capacity_label }}</span></div>
+        <p>{{ room.description }}</p>
+        <div class="room-bottom"><div><strong>{{ room.price_per_day|floatformat:0 }} ₽</strong><span> / сутки</span></div><a href="{% url 'booking' %}?room={{ room.pk }}" class="room-book">Выбрать</a></div>
+      </div>
+    </article>
+    {% empty %}
+    <div class="empty-state">Комнаты скоро появятся. Загляните к нам чуть позже!</div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="care-banner wrap">
+  <div class="care-copy"><span class="banner-sparkle">✳</span><div class="eyebrow">НЕ ПРОСТО ПЕРЕДЕРЖКА</div><h2>Чтобы вы скучали,<br>но <em>не волновались.</em></h2><p>Знакомый рацион, любимые игрушки, ветеринар рядом и фотографии в вашем телефоне — мы позаботились о мелочах.</p><a href="{% url 'register' %}" class="button button-light">Познакомиться с нами <span>↗</span></a></div>
+  <div class="care-photo"><img src="{% static 'images/dogs-walk.jpg' %}" alt="Два довольных пса гуляют вместе" loading="lazy"><span class="care-photo-label">Хороший день начинается<br>с мокрого носа.</span></div>
+</section>
+{% endblock %}

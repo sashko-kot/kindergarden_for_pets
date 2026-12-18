@@ -1,0 +1,36 @@
+{% extends "shelter/base.html" %}
+{% load static %}
+{% block title %}Бронирование — Хвостатый Дом{% endblock %}
+{% block content %}
+<section class="page-intro wrap">
+  <div class="eyebrow">НЕБОЛЬШОЙ ШАГ К БОЛЬШОМУ СПОКОЙСТВИЮ</div>
+  <h1>Планируем <em>хорошие дни.</em></h1>
+  <p>Выберите гостя, уютную комнату и даты. Итоговую стоимость покажем сразу — никаких сюрпризов.</p>
+</section>
+<section class="booking-layout wrap">
+  <form method="post" class="booking-form card-panel">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="form-section-title"><span>01</span><div><h2>Кто едет в гости?</h2><p>Питомца можно добавить в личном кабинете</p></div></div>
+    <div class="field">{{ form.pet.label_tag }}{{ form.pet }}{{ form.pet.errors }}</div>
+    <div class="form-section-title form-section-spaced"><span>02</span><div><h2>Выберите комнату</h2><p>Все номера подготовлены с любовью</p></div></div>
+    <div class="field">{{ form.accommodation.label_tag }}{{ form.accommodation }}{{ form.accommodation.errors }}</div>
+    <div class="field-row">
+      <div class="field">{{ form.check_in.label_tag }}{{ form.check_in }}{{ form.check_in.errors }}</div>
+      <div class="field">{{ form.check_out.label_tag }}{{ form.check_out }}{{ form.check_out.errors }}</div>
+    </div>
+    <div class="form-section-title form-section-spaced"><span>03</span><div><h2>Добавим заботы?</h2><p>Можно выбрать несколько или ни одной</p></div></div>
+    <div class="service-list">{% for checkbox in form.services %}<label class="service-option">{{ checkbox.tag }}<span class="service-check"></span><span>{{ checkbox.choice_label }}</span></label>{% empty %}<p>Сейчас дополнительных услуг нет.</p>{% endfor %}</div>
+    <div class="field notes-field">{{ form.notes.label_tag }}{{ form.notes }}{{ form.notes.errors }}</div>
+    <button class="button button-dark button-wide" type="submit">Продолжить к бронированию <span>↗</span></button>
+    <p class="form-footnote">Нажимая кнопку, вы подтверждаете корректность дат. Оплата — после проверки деталей.</p>
+  </form>
+  <aside class="booking-aside">
+    <div class="summary-card">
+      <div class="aside-image"><img src="{% static 'images/dog-home.jpg' %}" alt="Уютная комната для питомца" loading="lazy"></div>
+      <div class="summary-content"><span class="eyebrow">ВАШ ПЛАН</span><h3>Тёплый приём<br>начинается здесь.</h3><div class="summary-line"><span>Стоимость комнаты</span><strong data-room-price>—</strong></div><div class="summary-line"><span>Ночей</span><strong data-night-count>—</strong></div><div class="summary-line"><span>Дополнительная забота</span><strong data-service-total>—</strong></div><div class="summary-total"><span>Итого</span><strong data-total>—</strong></div><p data-calculation-error class="calculation-error" hidden>Не удалось загрузить цены. Обновите страницу и попробуйте ещё раз.</p><p>Окончательная стоимость будет зафиксирована при бронировании.</p></div>
+    </div>
+    <div class="aside-promise"><span>♡</span><p><strong>Остались вопросы?</strong><br>Мы поможем выбрать лучший вариант для вашего друга.</p></div>
+  </aside>
+</section>
+{% endblock %}

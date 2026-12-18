@@ -1,0 +1,6 @@
+{% extends "shelter/base.html" %}
+{% load static %}
+{% block title %}Вход — Хвостатый Дом{% endblock %}
+{% block content %}
+<section class="auth-layout wrap"><div class="auth-photo"><img src="{% static 'images/cat-login.jpg' %}" alt="Любопытный кот"></div><form method="post" class="card-panel auth-card">{% csrf_token %}<div class="eyebrow">СНОВА РАДЫ ВИДЕТЬ</div><h1>С возвращением.</h1><p>Войдите, чтобы продолжить заботиться о своём хвостике.</p>{% if form.errors %}<div class="form-errors">Проверьте логин и пароль и попробуйте ещё раз.</div>{% endif %}{% for field in form %}<div class="field">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}<input type="hidden" name="next" value="{{ next }}"><button class="button button-dark button-wide" type="submit">Войти в кабинет <span>↗</span></button><div class="auth-switch">Впервые у нас? <a href="{% url 'register' %}">Создать аккаунт</a></div></form></section>
+{% endblock %}

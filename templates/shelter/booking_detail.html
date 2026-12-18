@@ -1,0 +1,23 @@
+{% extends "shelter/base.html" %}
+{% load static %}
+{% block title %}Заказ №{{ booking.pk }} — Хвостатый Дом{% endblock %}
+{% block content %}
+<section class="page-intro wrap">
+  <div class="eyebrow">ВАШЕ СПОКОЙСТВИЕ УЖЕ БЛИЖЕ</div>
+  <h1>План для <em>{{ booking.pet.name }}.</em></h1>
+  <p>Проверьте детали бронирования. После подтверждения мы закрепим комнату за вашим хвостиком.</p>
+</section>
+<section class="confirmation-layout wrap">
+  <div class="confirmation-card card-panel">
+    <div class="confirmation-room"><img src="{{ booking.accommodation.image_url }}" alt="{{ booking.accommodation.title }}"><span class="room-tag">уютная комната</span></div>
+    <div class="confirmation-content">
+      <div class="confirmation-head"><div><span class="eyebrow">БРОНИРОВАНИЕ №{{ booking.pk }}</span><h2>{{ booking.accommodation.title }}</h2></div><span class="status-pill status-{{ booking.status }}">{% if booking.status == "paid" %}✓ Оплачено{% else %}Ожидает оплаты{% endif %}</span></div>
+      <div class="detail-grid"><div><small>Гость</small><strong>{{ booking.pet.name }}</strong></div><div><small>Заезд</small><strong>{{ booking.check_in|date:"j E Y" }}</strong></div><div><small>Выезд</small><strong>{{ booking.check_out|date:"j E Y" }}</strong></div><div><small>Продолжительность</small><strong>{{ booking.nights }} ноч.</strong></div></div>
+      {% if booking.notes %}<p class="booking-note"><strong>Комментарий:</strong> {{ booking.notes }}</p>{% endif %}
+      <div class="price-breakdown"><div><span>Проживание · {{ booking.nightly_rate|floatformat:0 }} ₽ × {{ booking.nights }} ноч.</span><strong>{{ booking.nightly_rate|floatformat:0 }} ₽ × {{ booking.nights }}</strong></div>{% for item in booking.service_items.all %}<div><span>{{ item.service.title }}</span><strong>{{ item.price_at_booking|floatformat:0 }} ₽</strong></div>{% endfor %}<div class="breakdown-total"><span>Итого</span><strong>{{ booking.total_price|floatformat:0 }} ₽</strong></div></div>
+      {% if booking.status == "pending" %}<form method="post" class="pay-form">{% csrf_token %}<button class="button button-dark button-wide" type="submit">Оплатить {{ booking.total_price|floatformat:0 }} ₽ <span>↗</span></button><p class="form-footnote">Демо-оплата: статус заказа изменится на «Оплачено».</p></form>{% else %}<a class="button button-dark button-wide" href="{% url 'account' %}">В личный кабинет <span>↗</span></a>{% endif %}
+    </div>
+  </div>
+  <aside class="confirmation-aside"><div class="aside-promise"><span>✳</span><p><strong>Мы всё подготовим</strong><br>В привычном ритме, с любимыми игрушками и заботой о деталях.</p></div><a class="text-link" href="{% url 'home' %}#rooms">Вернуться к комнатам <span>↗</span></a></aside>
+</section>
+{% endblock %}

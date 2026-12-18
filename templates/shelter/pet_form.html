@@ -1,0 +1,6 @@
+{% extends "shelter/base.html" %}
+{% block title %}{{ heading }} — Хвостатый Дом{% endblock %}
+{% block content %}
+<section class="page-intro wrap"><div class="eyebrow">КАЖДЫЙ ХВОСТИК ОСОБЕННЫЙ</div><h1>{{ heading }}</h1><p>Поделитесь важными деталями — так нам будет проще окружить друга привычной заботой.</p></section>
+<section class="form-page wrap"><form method="post" class="card-panel standalone-form">{% csrf_token %}{% for field in form %}<div class="field">{{ field.label_tag }}{{ field }}{% if field.help_text %}<small class="help-text">{{ field.help_text }}</small>{% endif %}{{ field.errors }}</div>{% endfor %}<button class="button button-dark button-wide" type="submit">Сохранить карточку <span>↗</span></button><a class="text-link form-back" href="{% url 'account' %}">Вернуться в кабинет</a></form></section>
+{% endblock %}
